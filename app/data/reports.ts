@@ -1,0 +1,68 @@
+export const reports = [
+  {
+    slug: "beyond-the-baseline",
+    category: "Survey intelligence",
+    date: "July 2026",
+    readTime: "12 min read",
+    title: "Beyond the baseline: Designing surveys leaders can actually use",
+    summary: "Five principles for turning large-scale field research into faster, more confident programme decisions.",
+    theme: "Field Note 08",
+    findings: ["Begin with the decision, not the questionnaire", "Design quality assurance as a live operating system", "Preserve geography throughout the evidence chain"],
+    sections: [
+      ["The utilisation gap", "Development surveys frequently produce technically valid datasets that arrive too late, answer questions that have shifted, or present findings in forms that programme teams cannot readily use. The challenge is not simply data quality; it is decision alignment."],
+      ["Design backwards from action", "A stronger baseline begins by identifying the choices the evidence must inform. Indicators, sample design, spatial identifiers and reporting rhythms should all trace back to those decisions."],
+      ["Build quality in real time", "Field quality improves when supervisors can see risk while collection is active. Duration patterns, GPS consistency, logic failures and back-check results should operate as daily management signals."],
+      ["Make evidence legible", "The final product should connect people, place and programme performance. Decision briefs, maps and accessible dashboards often create more institutional value than a single long report."],
+    ],
+  },
+  {
+    slug: "village-gis-infrastructure",
+    category: "Spatial intelligence",
+    date: "May 2026",
+    readTime: "10 min read",
+    title: "Village-level GIS is becoming essential planning infrastructure",
+    summary: "Why granular, maintained spatial evidence is changing how districts identify service gaps and sequence investment.",
+    theme: "Spatial Brief 04",
+    findings: ["Administrative averages conceal settlement-level exclusion", "Asset condition matters as much as asset presence", "A common location identifier connects fragmented programmes"],
+    sections: [
+      ["The limits of aggregate planning", "District and block averages are useful for oversight, but they can hide sharp differences between nearby settlements. Village-level spatial evidence makes distribution, distance and terrain visible."],
+      ["From inventory to intelligence", "A useful GIS does more than plot assets. It captures function, condition, service radius and population demand so planners can distinguish an infrastructure count from actual access."],
+      ["A shared operating layer", "When departments use consistent village, asset and programme identifiers, separate datasets become interoperable. This creates a durable planning layer rather than a one-time map."],
+      ["Designing for maintenance", "The long-term value of spatial infrastructure depends on ownership, update protocols and simple interfaces. Governance is as important as the underlying technology."],
+    ],
+  },
+  {
+    slug: "impact-beyond-activities",
+    category: "Monitoring & evaluation",
+    date: "March 2026",
+    readTime: "14 min read",
+    title: "Measuring social impact beyond activity counts",
+    summary: "A practical framework for moving from delivery numbers to credible evidence of contribution and change.",
+    theme: "Impact Memo 11",
+    findings: ["Separate reach, quality and outcome indicators", "Use contribution evidence where attribution is unrealistic", "Combine programme data with participant experience"],
+    sections: [
+      ["Activity is not outcome", "Training sessions, assets delivered and participants enrolled demonstrate effort and reach. They do not, by themselves, establish whether capabilities, behaviours or conditions changed."],
+      ["Build a contribution story", "Complex programmes operate alongside markets, public systems and household decisions. A credible evaluation tests whether the programme made an important contribution rather than claiming isolated causality."],
+      ["Use mixed evidence", "Administrative monitoring reveals scale and cadence, surveys reveal distribution and experience, and qualitative inquiry explains how change occurred. Together they provide a more defensible picture."],
+      ["Create a learning rhythm", "Impact evidence is most useful when it informs active management. Periodic learning reviews can turn monitoring from a compliance function into a programme-improvement system."],
+    ],
+  },
+  {
+    slug: "decision-dashboard-design",
+    category: "Analytics",
+    date: "January 2026",
+    readTime: "9 min read",
+    title: "Designing dashboards that support real decisions",
+    summary: "A concise guide to building monitoring products around management questions instead of available charts.",
+    theme: "Analytics Note 03",
+    findings: ["Each view should answer one management question", "Exceptions deserve more attention than totals", "Trust requires visible definitions and update status"],
+    sections: [
+      ["Start with management questions", "The first dashboard workshop should not be about chart types. It should clarify who will use the product, which decisions recur and what signals would cause a different action."],
+      ["Prioritise exceptions", "Senior teams rarely need every row of data. They need to know where performance is outside an acceptable range, why it may be happening and who is responsible for follow-up."],
+      ["Design for confidence", "Clear definitions, source labels, update timestamps and drill paths help users understand what a number means. Visual polish cannot compensate for ambiguous evidence."],
+      ["Keep the system alive", "Dashboards require data ownership, quality routines and a release cadence. Sustainable analytics is an operating model, not only a software interface."],
+    ],
+  },
+] as const;
+
+export type Report = (typeof reports)[number];
