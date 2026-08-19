@@ -17,8 +17,10 @@ button { font: inherit; }
 
 .site-header { height: 86px; position: absolute; z-index: 50; left: 0; right: 0; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(24px, 5vw, 84px); color: white; border-bottom: 1px solid rgba(255,255,255,.12); }
 .brand { display:inline-flex;align-items:center;flex:0 0 auto; }
-.brand-logo-wrap { position:relative;display:block;width:clamp(190px,15vw,230px);height:44px; }
-.brand-logo { position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:left center; }
+.brand-logo-wrap { position:relative;display:block;width:clamp(190px,15vw,230px);height:44px;overflow:hidden; }
+.brand-logo { position:absolute;inset:0;display:block;background-position:left center;background-repeat:no-repeat;background-size:contain; }
+.brand-logo-on-light { background-image:url("/brand/x-social-force-logo-on-light.png"); }
+.brand-logo-on-dark { background-image:url("/brand/x-social-force-logo-on-dark.png"); }
 .brand-logo-on-dark { display:none; }
 .brand-light .brand-logo-on-light { display:none; }
 .brand-light .brand-logo-on-dark { display:block; }
