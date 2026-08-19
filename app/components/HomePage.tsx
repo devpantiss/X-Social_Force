@@ -62,9 +62,8 @@ function DecisionSignal() {
 function Brand({ light = false }: { light?: boolean }) {
   return (
     <a className={`brand ${light ? "brand-light" : ""}`} href="/" aria-label="X-Social Force home">
-      <span className="brand-coordinate" aria-hidden="true"><b>X</b><i>°</i></span>
-      <span className="brand-rule" aria-hidden="true" />
-      <span className="brand-name"><strong>Social Force</strong><small>Consulting & Analytics</small></span>
+      <span className="brand-mark" aria-hidden="true"><span className="brand-contour brand-contour-outer"/><span className="brand-contour brand-contour-middle"/><span className="brand-contour brand-contour-inner"/><span className="brand-point"/></span>
+      <span className="brand-name"><strong>X-Social Force</strong><small>Consulting & Analytics</small></span>
     </a>
   );
 }
