@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowDownRight, ArrowRight, BarChart3, Building2, Check, ChevronRight,
   ClipboardCheck, Crosshair, Database, Factory, Globe2, Layers3, Leaf,
-  Map, MapPin, Menu, Radar, ScanLine, ShieldCheck, Sparkles, Trees,
+  Map, MapPin, Menu, Radar, ScanLine, Sparkles, Trees,
   Users, Waves, X, Zap,
 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -61,7 +61,7 @@ function DecisionSignal() {
 
 function Brand({ light = false }: { light?: boolean }) {
   return (
-    <a className={`brand ${light ? "brand-light" : ""}`} href="#top" aria-label="X-Social Force home">
+    <a className={`brand ${light ? "brand-light" : ""}`} href="/" aria-label="X-Social Force home">
       <span className="brand-mark"><span />X</span>
       <span className="brand-name"><strong>X-Social Force</strong><small>Consulting & Analytics</small></span>
     </a>
@@ -87,40 +87,59 @@ function MapStage() {
 
 export function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const close = () => setMenuOpen(false);
+    const onScroll = () => setScrolled(window.scrollY > 28);
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setMenuOpen(false); };
+    onScroll();
     window.addEventListener("resize", close);
-    return () => window.removeEventListener("resize", close);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("keydown", onKey);
+    return () => { window.removeEventListener("resize", close); window.removeEventListener("scroll", onScroll); window.removeEventListener("keydown", onKey); };
   }, []);
+  useEffect(() => { document.body.style.overflow = menuOpen ? "hidden" : ""; return () => { document.body.style.overflow = ""; }; }, [menuOpen]);
 
   return (
-    <main id="top">
-      <header className="site-header">
+    <main id="main-content">
+      <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
         <Brand light />
         <nav className={menuOpen ? "nav-open" : ""} aria-label="Primary navigation">
           {[["About", "/about"], ["Services", "/services"], ["Expertise", "/expertise"], ["GIS Solutions", "/gis-solutions"], ["Projects", "/projects"], ["Insights", "/insights"]].map(([label, href]) => <a href={href} key={label}>{label}</a>)}
           <a className="nav-cta" href="/contact">Talk to experts <ArrowUpRight /></a>
         </nav>
-        <button className="menu-button" aria-label="Toggle menu" onClick={() => setMenuOpen(v => !v)}>{menuOpen ? <X /> : <Menu />}</button>
+        <button className="menu-button" aria-label="Toggle menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(v => !v)}>{menuOpen ? <X /> : <Menu />}</button>
       </header>
 
       <section className="hero section-dark">
         <div className="hero-aura" />
         <div className="hero-copy">
-          <motion.div className="eyebrow light" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .8 }}>Evidence · Spatial intelligence · Impact</motion.div>
+          <motion.div className="eyebrow light" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .8 }}>Evidence for better decisions</motion.div>
           <motion.h1 initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .85, delay: .1 }}>
-            Data-driven insights.<br/><em>Sustainable development.</em>
+            See the full picture.<br/><em>Act where it matters.</em>
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8, delay: .25 }}>
-            We help governments, industry and development organisations see clearly, plan confidently and act with measurable impact.
+            We connect field research, spatial intelligence and programme data to reveal where action can create the greatest impact.
           </motion.p>
           <motion.div className="hero-actions" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7, delay: .4 }}>
-            <a className="button button-primary" href="#contact">Talk to experts <ArrowUpRight /></a>
-            <a className="button button-ghost" href="#services">Explore services <ArrowDownRight /></a>
+            <a className="button button-primary" href="/contact">Talk to experts <ArrowUpRight /></a>
+            <a className="button button-ghost" href="/services">Explore services <ArrowDownRight /></a>
           </motion.div>
-          <div className="hero-proof"><span><ShieldCheck /> Field-tested methods</span><span><Radar /> Real-time intelligence</span></div>
+          <div className="hero-proof" aria-label="Experience at a glance">
+            <span><strong>500K+</strong><small>households surveyed</small></span>
+            <span><strong>2,500+</strong><small>villages mapped</small></span>
+          </div>
         </div>
-        <motion.div className="hero-visual" initial={{ opacity: 0, scale: .96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.2, delay: .2 }}><MapStage /></motion.div>
+        <motion.div className="hero-visual" initial={{ opacity: 0, scale: .96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.2, delay: .2 }}>
+          <div className="hero-visual-label"><span><i/><Radar /> Spatial evidence layer</span><small>Odisha · 30 districts</small></div>
+          <MapStage />
+          <aside className="hero-decision-card" aria-label="Example decision insight">
+            <span>Decision brief · 01</span>
+            <strong>Where should action start?</strong>
+            <p>Combine settlement demand with service access to surface priority clusters sooner.</p>
+            <a href="/gis-solutions">Explore spatial intelligence <ArrowRight /></a>
+          </aside>
+        </motion.div>
         <div className="hero-index"><span>BHUBANESWAR / INDIA</span><span>20.2961° N · 85.8245° E</span></div>
       </section>
 
@@ -155,7 +174,7 @@ export function HomePage() {
               <div className="service-top"><span>{service.number}</span><Icon /></div>
               <h3>{service.title}</h3><p>{service.copy}</p>
               <div className="service-tags">{service.tags.map(t => <span key={t}>{t}</span>)}</div>
-              <a href="#contact" aria-label={`Explore ${service.title}`}>Explore capability <ArrowUpRight /></a>
+              <a href="/services" aria-label={`Explore ${service.title}`}>Explore capability <ArrowUpRight /></a>
             </Reveal>;
           })}
         </div>
@@ -180,7 +199,7 @@ export function HomePage() {
           <h2>Every place tells a story. We make it legible.</h2>
           <p>Layer surveys, assets, services and natural systems to reveal gaps, patterns and priorities invisible in spreadsheets.</p>
           <ul><li><Check /> Asset mapping & GPS verification</li><li><Check /> Village and district planning</li><li><Check /> Natural resource & mining analysis</li></ul>
-          <a className="button button-ink" href="#contact">Explore GIS solutions <ArrowUpRight /></a>
+          <a className="button button-ink" href="/gis-solutions">Explore GIS solutions <ArrowUpRight /></a>
         </Reveal>
         <Reveal className="gis-console-wrap" delay={.15}><OdishaMap mode="gis" /></Reveal>
       </section>
@@ -199,17 +218,17 @@ export function HomePage() {
           <h2>One district.<br/>2.4 million realities.<br/><em>One actionable view.</em></h2>
           <p>A spatial baseline connected 200+ programme indicators across villages, enabling planners to target critical infrastructure gaps.</p>
           <div className="impact-numbers"><span><strong>680</strong><small>Villages profiled</small></span><span><strong>32%</strong><small>Faster planning</small></span><span><strong>18</strong><small>Priority clusters</small></span></div>
-          <a className="button button-light" href="#contact">View impact stories <ArrowUpRight /></a>
+          <a className="button button-light" href="/projects">View impact stories <ArrowUpRight /></a>
         </Reveal>
       </section>
 
       <section className="insights-section" id="insights">
-        <Reveal className="section-heading compact"><div><div className="eyebrow">Ideas & evidence</div><h2>Insights for better decisions.</h2></div><a className="text-link" href="#contact">View all insights <ArrowRight /></a></Reveal>
+        <Reveal className="section-heading compact"><div><div className="eyebrow">Ideas & evidence</div><h2>Insights for better decisions.</h2></div><a className="text-link" href="/insights">View all insights <ArrowRight /></a></Reveal>
         <div className="insight-grid">
-          <Reveal className="featured-insight"><div className="insight-art"><span>FIELD<br/>NOTE<br/>— 08</span><div className="signal-lines"/></div><div><span className="article-tag">Featured research · 8 min</span><h3>Beyond the baseline: designing surveys that leaders can actually use</h3><p>Five principles for turning large-scale field research into faster, more confident programme decisions.</p><a href="#contact">Read the perspective <ArrowUpRight /></a></div></Reveal>
+          <Reveal className="featured-insight"><div className="insight-art"><span>FIELD<br/>NOTE<br/>— 08</span><div className="signal-lines"/></div><div><span className="article-tag">Featured research · 8 min</span><h3>Beyond the baseline: designing surveys that leaders can actually use</h3><p>Five principles for turning large-scale field research into faster, more confident programme decisions.</p><a href="/insights/beyond-the-baseline">Read the perspective <ArrowUpRight /></a></div></Reveal>
           <Reveal className="mini-insights" delay={.1}>
-            <article><span className="article-tag">Spatial intelligence</span><h3>Why village-level GIS is becoming essential infrastructure</h3><small>6 min read</small></article>
-            <article><span className="article-tag">Mining & communities</span><h3>Measuring social impact beyond activity counts</h3><small>9 min read</small></article>
+            <article><a href="/insights/village-gis-infrastructure"><span className="article-tag">Spatial intelligence</span><h3>Why village-level GIS is becoming essential infrastructure</h3><small>10 min read · Read report →</small></a></article>
+            <article><a href="/insights/impact-beyond-activities"><span className="article-tag">Monitoring & evaluation</span><h3>Measuring social impact beyond activity counts</h3><small>14 min read · Read report →</small></a></article>
           </Reveal>
         </div>
       </section>
@@ -220,8 +239,8 @@ export function HomePage() {
       </section>
 
       <footer>
-        <div className="footer-main"><Brand/><p>Evidence-led consulting for a more informed, equitable and sustainable future.</p><div><h4>Explore</h4><a href="#services">Services</a><a href="#gis">GIS solutions</a><a href="#impact">Projects</a><a href="#insights">Insights</a></div><div><h4>Connect</h4><a href="#contact">Contact</a><a href="#contact">Careers</a><a href="#contact">LinkedIn</a><span>Bhubaneswar, Odisha</span></div></div>
-        <div className="footer-bottom"><span>© 2026 X-Social Force Consulting & Analytics</span><span>Privacy · Accessibility</span><a href="#top">Back to top ↑</a></div>
+        <div className="footer-main"><Brand/><p>Evidence-led consulting for a more informed, equitable and sustainable future.</p><div><h4>Explore</h4><a href="/services">Services</a><a href="/gis-solutions">GIS solutions</a><a href="/projects">Projects</a><a href="/insights">Insights</a></div><div><h4>Connect</h4><a href="/contact">Contact</a><a href="/careers">Careers</a><a href="mailto:hello@xsocialforce.com">Email us</a><span>Bhubaneswar, Odisha</span></div></div>
+        <div className="footer-bottom"><span>© 2026 X-Social Force Consulting & Analytics</span><span>Privacy · Accessibility</span><a href="#main-content">Back to top ↑</a></div>
       </footer>
     </main>
   );

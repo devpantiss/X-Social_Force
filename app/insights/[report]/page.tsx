@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ report: s
 
 export default async function ReportPage({ params }: { params: Promise<{ report: string }> }) {
   const { report: slug } = await params; const report = reports.find(item => item.slug === slug); if (!report) notFound();
-  return <main className="report-page">
+  return <main className="report-page" id="main-content">
     <header className="report-header"><Link href="/" className="report-brand">X-Social Force <small>Research</small></Link><Link href="/insights"><ArrowLeft/> All reports</Link></header>
     <section className="report-hero"><div className="report-hero-meta"><span>{report.theme}</span><span>{report.category}</span><span><Clock/> {report.readTime}</span></div><h1>{report.title}</h1><p>{report.summary}</p><div className="report-byline">Published {report.date} · X-Social Force Research</div></section>
     <section className="report-findings"><div><div className="eyebrow">Executive summary</div><h2>Three ideas to take forward.</h2></div><div>{report.findings.map((finding,i) => <span key={finding}><small>0{i+1}</small><Check/><strong>{finding}</strong></span>)}</div></section>

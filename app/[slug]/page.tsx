@@ -142,7 +142,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function DetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params; const page = pages[slug as Slug]; if (!page) notFound(); const extra = depth[slug as Slug];
-  return <main className="detail-page">
+  return <main className="detail-page" id="main-content">
     <header className="detail-header"><Link className="brand brand-light" href="/"><span className="brand-mark"><span />X</span><span className="brand-name"><strong>X-Social Force</strong><small>Consulting & Analytics</small></span></Link><nav><Link href="/services">Services</Link><Link href="/gis-solutions">GIS</Link><Link href="/projects">Projects</Link><Link className="nav-cta" href="/contact">Talk to experts <ArrowRight className="arrow-up"/></Link></nav></header>
     <section className="detail-hero">
       <div className="detail-grid"/><div className="detail-orbit"/><div className="detail-copy"><div className="eyebrow light">{page.eyebrow}</div><h1>{page.title}</h1><p>{page.intro}</p></div>
