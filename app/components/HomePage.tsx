@@ -8,6 +8,7 @@ import {
   Users, Waves, X, Zap,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { BrandLogo } from "./BrandLogo";
 import { OdishaMap } from "./OdishaMap";
 
 const services = [
@@ -59,16 +60,6 @@ function DecisionSignal() {
   </section>;
 }
 
-function Brand({ light = false }: { light?: boolean }) {
-  return (
-    <a className={`brand ${light ? "brand-light" : ""}`} href="/" aria-label="X-Social Force home">
-      <span className="brand-mark" aria-hidden="true"><span className="brand-symbol-x">X</span><MapPin className="brand-pin-mini"/></span>
-      <span className="brand-rule" aria-hidden="true" />
-      <span className="brand-name"><strong>X-Social Force</strong><small>Consulting & Analytics</small></span>
-    </a>
-  );
-}
-
 function Reveal({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   const reduce = useReducedMotion();
   return (
@@ -104,7 +95,7 @@ export function HomePage() {
   return (
     <main id="main-content">
       <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
-        <Brand light />
+        <BrandLogo light />
         <nav className={menuOpen ? "nav-open" : ""} aria-label="Primary navigation">
           {[["About", "/about"], ["Services", "/services"], ["Expertise", "/expertise"], ["GIS Solutions", "/gis-solutions"], ["Projects", "/projects"], ["Insights", "/insights"]].map(([label, href]) => <a href={href} key={label}>{label}</a>)}
           <a className="nav-cta" href="/contact">Talk to experts <ArrowUpRight /></a>
@@ -234,7 +225,7 @@ export function HomePage() {
       </section>
 
       <footer>
-        <div className="footer-main"><Brand/><p>Evidence-led consulting for a more informed, equitable and sustainable future.</p><div><h4>Explore</h4><a href="/services">Services</a><a href="/gis-solutions">GIS solutions</a><a href="/projects">Projects</a><a href="/insights">Insights</a></div><div><h4>Connect</h4><a href="/contact">Contact</a><a href="/careers">Careers</a><a href="mailto:hello@xsocialforce.com">Email us</a><span>Bhubaneswar, Odisha</span></div></div>
+        <div className="footer-main"><BrandLogo/><p>Evidence-led consulting for a more informed, equitable and sustainable future.</p><div><h4>Explore</h4><a href="/services">Services</a><a href="/gis-solutions">GIS solutions</a><a href="/projects">Projects</a><a href="/insights">Insights</a></div><div><h4>Connect</h4><a href="/contact">Contact</a><a href="/careers">Careers</a><a href="mailto:hello@xsocialforce.com">Email us</a><span>Bhubaneswar, Odisha</span></div></div>
         <div className="footer-bottom"><span>© 2026 X-Social Force Consulting & Analytics</span><span>Privacy · Accessibility</span><a href="#main-content">Back to top ↑</a></div>
       </footer>
     </main>

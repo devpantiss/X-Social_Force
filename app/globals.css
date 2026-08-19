@@ -16,17 +16,14 @@ button { font: inherit; }
 ::selection { background: var(--green); color: var(--ink); }
 
 .site-header { height: 86px; position: absolute; z-index: 50; left: 0; right: 0; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(24px, 5vw, 84px); color: white; border-bottom: 1px solid rgba(255,255,255,.12); }
-.brand { display: inline-flex; align-items: center; gap:6px; color: var(--ink); }
-.brand-light { color: white; }
-.brand-mark { width:40px;height:40px;position:relative;display:block;flex:0 0 40px;color:var(--navy); }
-.brand-light .brand-mark { color:#dcecf4; }
-.brand-symbol-x { position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font:640 34px/.9 var(--display);letter-spacing:-.09em;color:currentColor; }
-.brand-pin-mini { position:absolute;left:50%;top:50%;transform:translate(-50%,-49%);width:13px;height:15px;stroke-width:2;color:var(--green);fill:#08192b;filter:drop-shadow(0 0 5px rgba(41,196,106,.35)); }
-.brand:not(.brand-light) .brand-pin-mini,.site-header.is-scrolled .brand-pin-mini { fill:#f5f8fa; }
-.brand-rule { width:1px;height:31px;flex:0 0 1px;background:currentColor;opacity:.2;margin:0; }
-.brand-name { display: flex; flex-direction: column; line-height: 1.12; }
-.brand-name strong { font-family:var(--display);font-size:15px;font-weight:680;letter-spacing:-.025em;white-space:nowrap; }
-.brand-name small { margin-top: 5px; text-transform: uppercase; font-size: 8px; letter-spacing: .19em; opacity: .58; }
+.brand { display:inline-flex;align-items:center;flex:0 0 auto; }
+.brand-logo-wrap { position:relative;display:block;width:clamp(190px,15vw,230px);height:44px; }
+.brand-logo { position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:left center; }
+.brand-logo-on-dark { display:none; }
+.brand-light .brand-logo-on-light { display:none; }
+.brand-light .brand-logo-on-dark { display:block; }
+.site-header.is-scrolled .brand-logo-on-light { display:block; }
+.site-header.is-scrolled .brand-logo-on-dark { display:none; }
 .site-header nav { display: flex; align-items: center; gap: clamp(18px, 2.2vw, 34px); font-size: 13px; }
 .site-header nav > a:not(.nav-cta) { color: rgba(255,255,255,.72); transition: color .2s; }
 .site-header nav > a:not(.nav-cta):hover { color: white; }
@@ -163,7 +160,7 @@ footer { background: #eaf1f5; padding: 70px clamp(24px, 7vw, 116px) 24px; }.foot
 }
 
 @media (max-width: 560px) {
-  .brand-name small{display:none}.hero{padding-left:20px;padding-right:20px}.hero h1{font-size:48px}.hero-copy>p{font-size:16px}.hero-actions{align-items:stretch}.button{width:100%}.hero-proof{gap:15px;align-items:flex-start;flex-direction:column}.hero-visual{height:410px;margin-left:-20px;margin-right:-20px}.map-stage{border:0}.odisha-shape{width:220px;height:320px;top:65px}.orbit-one{width:330px;height:330px}.orbit-two{width:420px;height:420px}.card-projects{right:2%;top:40px}.card-accuracy{left:1%;bottom:28px}.layer-control{display:none}.map-point span{display:none}
+  .brand-logo-wrap{width:176px;height:34px}.hero{padding-left:20px;padding-right:20px}.hero h1{font-size:48px}.hero-copy>p{font-size:16px}.hero-actions{align-items:stretch}.button{width:100%}.hero-proof{gap:15px;align-items:flex-start;flex-direction:column}.hero-visual{height:410px;margin-left:-20px;margin-right:-20px}.map-stage{border:0}.odisha-shape{width:220px;height:320px;top:65px}.orbit-one{width:330px;height:330px}.orbit-two{width:420px;height:420px}.card-projects{right:2%;top:40px}.card-accuracy{left:1%;bottom:28px}.layer-control{display:none}.map-point span{display:none}
   .trust-strip b{font-size:12px}.about-section,.services-section,.gis-section,.expertise-section,.insights-section{padding:80px 20px}.about-heading h2,.section-heading h2,.gis-copy h2{font-size:39px}.stats-grid{grid-template-columns:1fr 1fr}.stat{padding:24px 12px!important}.stat strong{font-size:35px}.service-card{padding:26px}.service-card h3{margin-top:48px}.engine-section{padding:80px 20px}.engine-title h2{font-size:42px}.workflow{grid-template-columns:1fr}.workflow-step{min-height:auto}.workflow-step p{padding-bottom:20px}.gis-console{min-height:410px;border-width:5px}.console-map{height:310px}.console-kpi{display:none}.sector-grid{grid-template-columns:1fr}.sector{min-height:94px}.impact-visual{min-height:430px}.impact-copy h2{font-size:40px}.impact-numbers{flex-wrap:wrap}.featured-insight{grid-template-columns:1fr}.insight-art{min-height:230px}.featured-insight>div:last-child{padding:30px;min-height:400px}.mini-insights{grid-template-columns:1fr}.contact-section{padding:80px 20px}.contact-section h2{font-size:51px}.contact-orbit{opacity:.45}.footer-main{grid-template-columns:1fr;gap:32px}.footer-bottom{flex-direction:column}
 }
 
