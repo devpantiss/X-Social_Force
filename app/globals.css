@@ -16,13 +16,14 @@ button { font: inherit; }
 ::selection { background: var(--green); color: var(--ink); }
 
 .site-header { height: 86px; position: absolute; z-index: 50; left: 0; right: 0; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(24px, 5vw, 84px); color: white; border-bottom: 1px solid rgba(255,255,255,.12); }
-.brand { display: inline-flex; align-items: center; gap:10px; color: var(--ink); }
+.brand { display: inline-flex; align-items: center; gap:6px; color: var(--ink); }
 .brand-light { color: white; }
 .brand-mark { width:40px;height:40px;position:relative;display:block;flex:0 0 40px;color:var(--navy); }
 .brand-light .brand-mark { color:#dcecf4; }
-.brand-pin { position:absolute;left:4px;top:1px;width:32px;height:36px;stroke-width:1.45;color:currentColor; }
-.brand-pin-x { position:absolute;left:50%;top:9px;transform:translateX(-50%);font:760 11px/1 var(--display);color:var(--green);letter-spacing:-.04em;text-shadow:0 0 10px rgba(41,196,106,.34); }
-.brand-rule { width:1px;height:31px;flex:0 0 1px;background:currentColor;opacity:.2;margin:0 2px; }
+.brand-symbol-x { position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font:640 34px/.9 var(--display);letter-spacing:-.09em;color:currentColor; }
+.brand-pin-mini { position:absolute;left:50%;top:50%;transform:translate(-50%,-49%);width:13px;height:15px;stroke-width:2;color:var(--green);fill:#08192b;filter:drop-shadow(0 0 5px rgba(41,196,106,.35)); }
+.brand:not(.brand-light) .brand-pin-mini,.site-header.is-scrolled .brand-pin-mini { fill:#f5f8fa; }
+.brand-rule { width:1px;height:31px;flex:0 0 1px;background:currentColor;opacity:.2;margin:0; }
 .brand-name { display: flex; flex-direction: column; line-height: 1.12; }
 .brand-name strong { font-family:var(--display);font-size:15px;font-weight:680;letter-spacing:-.025em;white-space:nowrap; }
 .brand-name small { margin-top: 5px; text-transform: uppercase; font-size: 8px; letter-spacing: .19em; opacity: .58; }
