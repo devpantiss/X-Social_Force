@@ -378,15 +378,15 @@ a,button{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-vi
 .hero-visual-label svg{width:14px;height:14px;color:#6edc9d;stroke-width:1.7;}
 .hero-visual-label i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 2.4s infinite;}
 .hero-visual-label small{font-size:8px;color:#5e788d;letter-spacing:.11em;}
-.hero .map-stage{position:absolute;inset:44px 0 0;border:0;overflow:visible;}
+.hero .map-stage{position:absolute;inset:44px 0 148px;border:0;overflow:visible;}
 .hero .odisha-map{height:100%;min-height:0;color:white;background:transparent;border:0;box-shadow:none;overflow:visible;}
 .hero .odisha-map-toolbar,.hero .map-footnote{display:none;}
 .hero .odisha-map-body,.hero .odisha-map-canvas{height:100%;min-height:0;background:transparent;overflow:visible;}
 .hero .map-coordinates{inset:0 0 18px 0;opacity:.7;background-size:44px 44px;mask-image:radial-gradient(circle at 55% 44%,black,transparent 76%);}
 .hero .odisha-map.is-compact .odisha-geometry{
-  inset:22px 44px 105px 70px;
+  inset:12px 44px 10px 70px;
   width:calc(100% - 114px);
-  height:calc(100% - 127px);
+  height:calc(100% - 22px);
   filter:drop-shadow(0 20px 38px rgba(0,0,0,.38));
 }
 .hero .district-group path{fill:rgba(24,91,131,.43);stroke:rgba(104,173,211,.62);stroke-width:1.1;}
@@ -395,7 +395,7 @@ a,button{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-vi
 .hero .odisha-map.is-compact .map-selection{
   left:auto;
   right:0;
-  bottom:38px;
+  bottom:10px;
   width:218px;
   min-height:60px;
   padding:12px 14px;
@@ -407,20 +407,26 @@ a,button{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-vi
 }
 .hero-decision-card{
   position:absolute;
-  left:-18px;
-  bottom:20px;
+  left:0;
+  right:0;
+  bottom:0;
   z-index:6;
-  width:min(330px,48%);
-  padding:24px 25px 22px;
-  border-radius:20px;
+  width:auto;
+  min-height:120px;
+  padding:20px 22px;
+  border-radius:18px;
   background:#f3f7f8;
   color:var(--ink);
   box-shadow:0 24px 65px rgba(0,0,0,.27);
+  display:grid;
+  grid-template-columns:110px minmax(170px,.85fr) minmax(210px,1.15fr) auto;
+  align-items:center;
+  gap:22px;
 }
 .hero-decision-card>span{display:block;color:var(--blue);font-size:7px;font-weight:750;letter-spacing:.15em;text-transform:uppercase;}
-.hero-decision-card>strong{display:block;margin:14px 0 9px;font:560 22px/1.12 var(--display);letter-spacing:-.035em;}
+.hero-decision-card>strong{display:block;margin:0;font:560 20px/1.12 var(--display);letter-spacing:-.035em;}
 .hero-decision-card>p{margin:0;color:#647583;font-size:11px;line-height:1.55;}
-.hero-decision-card>a{display:flex;align-items:center;gap:8px;margin-top:18px;color:var(--navy);font-size:10px;font-weight:750;}
+.hero-decision-card>a{display:flex;align-items:center;gap:8px;margin:0;color:var(--navy);font-size:10px;font-weight:750;white-space:nowrap;}
 .hero-decision-card>a svg{width:14px;transition:transform .2s;}
 .hero-decision-card>a:hover svg{transform:translateX(3px);}
 .hero-index{bottom:25px;}
@@ -428,9 +434,10 @@ a,button{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-vi
 @media(max-width:1180px){
   .hero{grid-template-columns:minmax(410px,.92fr) minmax(480px,1.08fr);gap:38px;}
   .hero h1{font-size:clamp(54px,5.4vw,70px);}
-  .hero-visual{height:590px;}
-  .hero-decision-card{left:0;width:300px;}
-  .hero .odisha-map.is-compact .odisha-geometry{inset:32px 20px 118px 55px;width:calc(100% - 75px);height:calc(100% - 150px);}
+  .hero-visual{height:620px;}
+  .hero-decision-card{grid-template-columns:100px minmax(155px,.8fr) minmax(180px,1.2fr);gap:17px;}
+  .hero-decision-card>a{grid-column:2/-1;margin-top:-5px;}
+  .hero .odisha-map.is-compact .odisha-geometry{inset:16px 20px 10px 55px;width:calc(100% - 75px);height:calc(100% - 26px);}
 }
 
 @media(max-width:900px){
@@ -440,7 +447,7 @@ a,button{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-vi
   .hero-copy>p{max-width:650px;}
   .hero-visual{height:590px;margin-top:0;}
   .hero-visual::before{inset:50px 0 40px;}
-  .hero .odisha-map.is-compact .odisha-geometry{inset:24px 8% 112px 10%;width:82%;height:calc(100% - 136px);}
+  .hero .odisha-map.is-compact .odisha-geometry{inset:12px 8% 10px 10%;width:82%;height:calc(100% - 22px);}
   .hero-index{display:none;}
 }
 
@@ -465,5 +472,7 @@ a,button{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-vi
   .hero .odisha-map.is-compact .map-selection{right:0;bottom:8px;width:190px;min-height:55px;}
   .hero .map-north{display:none;}
   .hero-decision-card{position:relative;left:auto;bottom:auto;width:100%;margin-top:14px;padding:22px;border-radius:18px;}
-  .hero-decision-card>strong{font-size:21px;}
+  .hero-decision-card{display:block;min-height:0;}
+  .hero-decision-card>strong{font-size:21px;margin:14px 0 9px;}
+  .hero-decision-card>a{margin-top:18px;}
 }
