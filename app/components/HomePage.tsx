@@ -133,12 +133,6 @@ export function HomePage() {
         <motion.div className="hero-visual" initial={{ opacity: 0, scale: .96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.2, delay: .2 }}>
           <div className="hero-visual-label"><span><i/><Radar /> Spatial evidence layer</span><small>Odisha · 30 districts</small></div>
           <MapStage />
-          <aside className="hero-decision-card" aria-label="Example decision insight">
-            <span>Decision brief · 01</span>
-            <strong>Where should action start?</strong>
-            <p>Combine settlement demand with service access to surface priority clusters sooner.</p>
-            <a href="/gis-solutions">Explore spatial intelligence <ArrowRight /></a>
-          </aside>
         </motion.div>
         <div className="hero-index"><span>BHUBANESWAR / INDIA</span><span>20.2961° N · 85.8245° E</span></div>
       </section>
