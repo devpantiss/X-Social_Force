@@ -62,14 +62,7 @@ function DecisionSignal() {
 function Brand({ light = false }: { light?: boolean }) {
   return (
     <a className={`brand ${light ? "brand-light" : ""}`} href="/" aria-label="X-Social Force home">
-      <span className="brand-mark" aria-hidden="true">
-        <span className="brand-arm brand-arm-tl" />
-        <span className="brand-arm brand-arm-tr" />
-        <span className="brand-arm brand-arm-br" />
-        <span className="brand-arm brand-arm-bl" />
-        <span className="brand-signal" />
-      </span>
-      <span className="brand-name"><strong>X-Social Force</strong><small>Consulting & Analytics</small></span>
+      <span className="brand-name"><strong><span className="brand-initial">X</span><span className="brand-separator" aria-hidden="true">—</span><span>Social Force</span></strong><small>Consulting & Analytics</small></span>
     </a>
   );
 }
