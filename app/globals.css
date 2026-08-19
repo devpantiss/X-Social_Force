@@ -20,11 +20,9 @@ button { font: inherit; }
 .brand-light { color: white; }
 .brand-mark { width:40px;height:40px;position:relative;display:block;flex:0 0 40px;color:var(--navy); }
 .brand-light .brand-mark { color:#dcecf4; }
-.brand-contour { position:absolute;border:1.6px solid currentColor; }
-.brand-contour-outer { inset:2px;border-right-color:transparent;border-radius:57% 43% 52% 48%;transform:rotate(-22deg); }
-.brand-contour-middle { inset:8px;border-bottom-color:transparent;border-radius:46% 54% 43% 57%;transform:rotate(28deg);color:#55a6cd; }
-.brand-contour-inner { inset:14px;border-left-color:transparent;border-radius:55% 45% 58% 42%;transform:rotate(-12deg); }
-.brand-point { position:absolute;right:4px;top:7px;width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(41,196,106,.12),0 0 10px rgba(41,196,106,.38); }
+.brand-globe { position:absolute;left:4px;top:4px;width:32px;height:32px;stroke-width:1.35;color:currentColor; }
+.brand-globe-point { position:absolute;right:5px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--green);border:1px solid var(--ink);box-shadow:0 0 0 3px rgba(41,196,106,.12),0 0 10px rgba(41,196,106,.38); }
+.brand-light .brand-globe-point { border-color:#08192b; }
 .brand-rule { width:1px;height:31px;flex:0 0 1px;background:currentColor;opacity:.2;margin:0 2px; }
 .brand-name { display: flex; flex-direction: column; line-height: 1.12; }
 .brand-name strong { font-family:var(--display);font-size:15px;font-weight:680;letter-spacing:-.025em;white-space:nowrap; }
