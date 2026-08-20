@@ -31,15 +31,17 @@ type ExtraContent = {
   outcome: readonly [string, string, string];
 };
 
-const routeProfile: Record<string, { signal: string; code: string; coordinate: string; video: string; secondary: string }> = {
-  about: { signal: "Integrated practice", code: "ORG-01", coordinate: "20.2961° N · 85.8245° E", video: "/video/gis-forest-river.mp4", secondary: "/video/gis-river-aerial.mp4" },
-  services: { signal: "Capability network", code: "OPS-06", coordinate: "30 districts · Odisha", video: "/video/gis-river-aerial.mp4", secondary: "/video/gis-forest-river.mp4" },
-  expertise: { signal: "Context intelligence", code: "CTX-06", coordinate: "People · Place · Systems", video: "/video/gis-forest-river.mp4", secondary: "/video/gis-river-aerial.mp4" },
-  surveys: { signal: "Field network", code: "FLD-24", coordinate: "GPS quality layer active", video: "/video/gis-river-aerial.mp4", secondary: "/video/gis-forest-river.mp4" },
-  projects: { signal: "Impact portfolio", code: "PRJ-100", coordinate: "Evidence in operation", video: "/video/gis-forest-river.mp4", secondary: "/video/gis-river-aerial.mp4" },
-  insights: { signal: "Knowledge stream", code: "RCH-18", coordinate: "Practice · Perspective", video: "/video/gis-river-aerial.mp4", secondary: "/video/gis-forest-river.mp4" },
-  careers: { signal: "Talent network", code: "PPL-01", coordinate: "Bhubaneswar · Field-wide", video: "/video/gis-forest-river.mp4", secondary: "/video/gis-river-aerial.mp4" },
-  contact: { signal: "Connection open", code: "COM-48", coordinate: "Response target · 48H", video: "/video/gis-river-aerial.mp4", secondary: "/video/gis-forest-river.mp4" },
+type RouteProfile = { signal: string; code: string; coordinate: string; video: string; secondary: string; videoLabel: string; secondaryLabel: string };
+
+const routeProfile: Record<string, RouteProfile> = {
+  about: { signal: "Integrated practice", code: "ORG-01", coordinate: "20.2961° N · 85.8245° E", video: "/video/page-team.mp4", secondary: "/video/page-field.mp4", videoLabel: "Consultants collaborating around evidence", secondaryLabel: "A field conversation in a rural community" },
+  services: { signal: "Capability network", code: "OPS-06", coordinate: "30 districts · Odisha", video: "/video/page-data.mp4", secondary: "/video/page-team.mp4", videoLabel: "Professionals analysing data and visual evidence", secondaryLabel: "A multidisciplinary team working together" },
+  expertise: { signal: "Context intelligence", code: "CTX-06", coordinate: "People · Place · Systems", video: "/video/page-data.mp4", secondary: "/video/page-field.mp4", videoLabel: "Data analysis informing a complex decision", secondaryLabel: "A rural community interview providing local context" },
+  surveys: { signal: "Field network", code: "FLD-24", coordinate: "GPS quality layer active", video: "/video/page-field.mp4", secondary: "/video/gis-river-aerial.mp4", videoLabel: "Field researchers speaking with a rural community", secondaryLabel: "Aerial landscape representing survey coverage" },
+  projects: { signal: "Impact portfolio", code: "PRJ-100", coordinate: "Evidence in operation", video: "/video/page-field.mp4", secondary: "/video/gis-forest-river.mp4", videoLabel: "Community engagement during project delivery", secondaryLabel: "Aerial view of the natural and settlement context" },
+  insights: { signal: "Knowledge stream", code: "RCH-18", coordinate: "Practice · Perspective", video: "/video/page-data.mp4", secondary: "/video/page-team.mp4", videoLabel: "Research and data being reviewed on screen", secondaryLabel: "Researchers discussing practical findings" },
+  careers: { signal: "Talent network", code: "PPL-01", coordinate: "Bhubaneswar · Field-wide", video: "/video/page-team.mp4", secondary: "/video/page-field.mp4", videoLabel: "A collaborative professional team at work", secondaryLabel: "Field learning through community conversation" },
+  contact: { signal: "Connection open", code: "COM-48", coordinate: "Response target · 48H", video: "/video/page-team.mp4", secondary: "/video/gis-forest-river.mp4", videoLabel: "Professionals beginning a project conversation", secondaryLabel: "Odisha landscape representing field reach" },
 };
 
 function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
@@ -132,7 +134,7 @@ export function FuturisticDetailPage({ slug, page, extra }: { slug: string; page
 
   const processSection = <section className="future-process-story">
     <Reveal className="future-video-frame">
-      <video autoPlay={!reduce} muted loop playsInline controls={Boolean(reduce)} preload="metadata" aria-label="Aerial view of an Odisha landscape"><source src={profile.secondary} type="video/mp4" /></video>
+      <video autoPlay={!reduce} muted loop playsInline controls={Boolean(reduce)} preload="metadata" aria-label={profile.secondaryLabel}><source src={profile.secondary} type="video/mp4" /></video>
       <div className="future-video-mask" /><div className="future-video-target" aria-hidden="true"><span /><span /><Target /></div>
       <div className="future-video-label"><span><i /> Field signal acquired</span><strong>{extra.outcome[0]}</strong><small>{extra.outcome[1]}</small></div>
       <div className="future-video-coordinate">XSF / EVIDENCE SYSTEM<br />{profile.coordinate}</div>
@@ -154,7 +156,7 @@ export function FuturisticDetailPage({ slug, page, extra }: { slug: string; page
     </header>
 
     <section className="future-hero">
-      <video className="future-hero-video" autoPlay={!reduce} muted loop playsInline controls={Boolean(reduce)} preload="metadata" aria-label="Aerial landscape representing place-based intelligence">
+      <video className="future-hero-video" autoPlay={!reduce} muted loop playsInline controls={Boolean(reduce)} preload="metadata" aria-label={profile.videoLabel}>
         <source src={profile.video} type="video/mp4" />
       </video>
       <div className="future-hero-shade" />
