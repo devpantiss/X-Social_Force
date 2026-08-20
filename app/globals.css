@@ -410,6 +410,16 @@ a,button{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-vi
 .district-tooltip>path{fill:none;stroke:color-mix(in srgb,var(--map-highlight) 72%,transparent);stroke-width:1;vector-effect:non-scaling-stroke;}
 .district-tooltip rect{fill:color-mix(in srgb,var(--map-tooltip) 94%,transparent);stroke:color-mix(in srgb,var(--map-highlight) 62%,transparent);stroke-width:1;vector-effect:non-scaling-stroke;filter:drop-shadow(0 6px 12px color-mix(in srgb,var(--ink) 30%,transparent));}
 .district-tooltip text{fill:var(--white);font:650 9px var(--display);letter-spacing:.035em;}
+.map-radar-focus{pointer-events:none;}
+.radar-focus-ring{fill:none;stroke:var(--green);stroke-width:1.5;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;animation:map-radar-wave 2.4s ease-out infinite;}
+.radar-focus-ring.ring-two{animation-delay:-.8s;}.radar-focus-ring.ring-three{animation-delay:-1.6s;}
+.radar-focus-lock{fill:none;stroke:color-mix(in srgb,var(--green) 64%,transparent);stroke-width:1;stroke-dasharray:7 7;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;animation:map-radar-lock 9s linear infinite;}
+.radar-focus-crosshair line{stroke:color-mix(in srgb,var(--green) 72%,transparent);stroke-width:1;vector-effect:non-scaling-stroke;animation:map-radar-crosshair 1.2s ease-in-out infinite;}
+.radar-focus-core{fill:var(--map-highlight-strong);stroke:var(--green);stroke-width:2;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 8px var(--green));animation:map-radar-core 1.2s ease-in-out infinite;}
+@keyframes map-radar-wave{0%{opacity:.8;transform:scale(.8)}100%{opacity:0;transform:scale(4.5)}}
+@keyframes map-radar-lock{to{transform:rotate(360deg)}}
+@keyframes map-radar-crosshair{50%{opacity:.38}}
+@keyframes map-radar-core{50%{opacity:.72;filter:drop-shadow(0 0 15px var(--green))}}
 .hero .map-north{right:6px;top:22px;}
 .hero .odisha-map.is-compact .map-selection{
   left:auto;

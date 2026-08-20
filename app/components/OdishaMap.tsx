@@ -76,6 +76,7 @@ export function OdishaMap({ mode = "gis", compact = false }: { mode?: string; co
     focus: mode === "surveys" ? "Field research programme" : mode === "gis" ? "Spatial planning" : "Development intelligence",
     projects: 2 + ((selectedIndex + 30) % 5), assets: (1180 + ((selectedIndex + 30) * 173) % 2600).toLocaleString("en-IN"), coverage: 74 + ((selectedIndex + 30) % 21),
   };
+  const focusedPath = map?.paths.find(({ feature }) => feature.properties.district_name === selected);
 
   return (
     <div className={`odisha-map odisha-map-${mode} ${compact ? "is-compact" : ""}`}>
@@ -96,6 +97,19 @@ export function OdishaMap({ mode = "gis", compact = false }: { mode?: string; co
                 return <path key={name} d={d} className={[isVisuallySelected ? "selected" : "", isHighlightedDistrict ? "focus-highlight" : ""].filter(Boolean).join(" ")} tabIndex={0} role="button" aria-label={`Select ${niceName(name)} district`} onClick={() => setSelected(name)} onFocus={() => setSelected(name)}><title>{niceName(name)}</title></path>;
               })}
             </g>
+            {mode === "gis" && focusedPath && highlightedDistricts.has(selected) && <g className="map-radar-focus" transform={`translate(${focusedPath.center[0].toFixed(1)} ${focusedPath.center[1].toFixed(1)})`} aria-hidden="true">
+              <circle className="radar-focus-ring ring-one" r="12" />
+              <circle className="radar-focus-ring ring-two" r="12" />
+              <circle className="radar-focus-ring ring-three" r="12" />
+              <circle className="radar-focus-lock" r="34" />
+              <g className="radar-focus-crosshair">
+                <line x1="-47" y1="0" x2="-28" y2="0" />
+                <line x1="28" y1="0" x2="47" y2="0" />
+                <line x1="0" y1="-47" x2="0" y2="-28" />
+                <line x1="0" y1="28" x2="0" y2="47" />
+              </g>
+              <circle className="radar-focus-core" r="5" />
+            </g>}
             {pulsingMapModes.has(mode) && <g className="district-tooltips" aria-hidden="true">
               {map.paths.filter(({ feature }) => highlightedDistricts.has(feature.properties.district_name)).map(({ feature, center }) => {
                 const name = feature.properties.district_name;
