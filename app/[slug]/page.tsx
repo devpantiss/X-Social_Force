@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, MapPin } from "lucide-react";
-import { BrandLogo } from "../components/BrandLogo";
 import { notFound } from "next/navigation";
-import { OdishaMap } from "../components/OdishaMap";
-import { DetailDeepDive } from "../components/DetailDeepDive";
+import { FuturisticDetailPage } from "../components/FuturisticDetailPage";
 
 const pages = {
   about: {
@@ -143,18 +139,5 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function DetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params; const page = pages[slug as Slug]; if (!page) notFound(); const extra = depth[slug as Slug];
-  return <main className="detail-page" id="main-content">
-    <header className="detail-header"><BrandLogo light/><nav><Link href="/services">Services</Link><Link href="/gis-solutions">GIS</Link><Link href="/projects">Projects</Link><Link className="nav-cta" href="/contact">Talk to experts <ArrowRight className="arrow-up"/></Link></nav></header>
-    <section className="detail-hero">
-      <div className="detail-grid"/><div className="detail-orbit"/><div className="detail-copy"><div className="eyebrow light">{page.eyebrow}</div><h1>{page.title}</h1><p>{page.intro}</p></div>
-      <div className="detail-coordinate"><MapPin/> Bhubaneswar · 20.2961° N</div>
-    </section>
-    <section className="detail-body"><div><div className="eyebrow">Capabilities</div><h2>{page.statement}</h2></div><div className="detail-list">{page.items.map((item, i) => <div key={item}><span>{String(i + 1).padStart(2,"0")}</span><Check/><strong>{item}</strong></div>)}</div></section>
-    <DetailDeepDive slug={slug}/>
-    <section className="detail-content"><div className="detail-content-heading"><div className="eyebrow">In practice</div><h2>{extra.section}</h2><p>{extra.lead}</p></div><div className="detail-card-grid">{extra.cards.map(([title, copy], i) => <article key={title}><span>0{i + 1}</span><h3>{title}</h3><p>{copy}</p><ArrowRight/></article>)}</div></section>
-    <section className="detail-map-section"><div className="detail-map-intro"><div className="eyebrow light">Odisha intelligence explorer</div><h2>{extra.mapTitle}</h2><p>{extra.mapCopy}</p><div className="detail-map-note"><span>30</span><small>interactive<br/>districts</small></div></div><OdishaMap mode={slug}/></section>
-    <section className="detail-process"><div><div className="eyebrow">Our approach</div><h2>{extra.process}</h2><div className="detail-outcome"><strong>{extra.outcome[0]}</strong><span>{extra.outcome[1]}<small>{extra.outcome[2]}</small></span></div></div><div className="process-list">{extra.steps.map(([title, copy], i) => <article key={title}><span>{String(i + 1).padStart(2,"0")}</span><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div></section>
-    <section className="detail-cta"><div><div className="eyebrow light">What comes next</div><h2>Turn your next question into a clearer path forward.</h2></div><Link className="button button-primary" href="/contact">Start a conversation <ArrowRight className="arrow-up"/></Link></section>
-    <footer className="detail-footer"><Link href="/"><ArrowLeft/> Back to home</Link><span>© 2026 X-Social Force Consulting & Analytics</span></footer>
-  </main>;
+  return <FuturisticDetailPage slug={slug} page={page} extra={extra} />;
 }
