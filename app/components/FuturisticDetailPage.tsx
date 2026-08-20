@@ -3,8 +3,9 @@
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import {
-  ArrowLeft, ArrowRight, Check, Crosshair, MapPin, Radio,
-  ScanLine, Sparkles, Target, Waypoints,
+  ArrowLeft, ArrowRight, BookOpen, BriefcaseBusiness, Building2, Check,
+  Compass, Crosshair, Mail, MapPin, Radio, ScanLine, ShieldCheck,
+  Sparkles, Target, Users, Waypoints,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { BrandLogo } from "./BrandLogo";
@@ -46,12 +47,102 @@ function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; 
   return <motion.div className={className} initial={reduce ? false : { opacity: 0, y: 28 }} whileInView={reduce ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, amount: .18 }} transition={{ duration: .72, delay, ease: [.22, 1, .36, 1] }}>{children}</motion.div>;
 }
 
+const signatureCopy: Record<string, { label: string; title: string; note: string }> = {
+  about: { label: "Our point of view", title: "Close to the field. Clear at the decision table.", note: "A multidisciplinary practice built around context, evidence and usefulness." },
+  services: { label: "Capability architecture", title: "A modular system, not a menu of disconnected services.", note: "Start with one capability or connect the full evidence chain." },
+  expertise: { label: "Context framework", title: "Every sector is read through people, place and systems.", note: "Sector fluency stays connected to the realities around it." },
+  surveys: { label: "Field control", title: "Quality is designed into every day of collection.", note: "Human supervision and automated signals work as one assurance layer." },
+  projects: { label: "Portfolio view", title: "Representative engagements. Tangible decision value.", note: "Each story starts with the choice the evidence needed to improve." },
+  insights: { label: "Editorial desk", title: "Methods, field notes and ideas worth applying.", note: "A focused library for leaders who need evidence to remain practical." },
+  careers: { label: "Life at XSF", title: "Build depth across disciplines, places and real decisions.", note: "A career shaped by meaningful ownership and close mentorship." },
+  contact: { label: "Begin here", title: "A useful first conversation does not need a finished brief.", note: "Tell us the question, geography and timing. We will shape the next step." },
+};
+
+function RouteSignature({ slug, page, extra }: { slug: string; page: PageContent; extra: ExtraContent }) {
+  const copy = signatureCopy[slug] || signatureCopy.services;
+  const icons = [Compass, Users, ShieldCheck, Building2, BriefcaseBusiness, BookOpen];
+
+  if (slug === "contact") return <section className="route-signature signature-contact">
+    <Reveal className="signature-contact-copy"><div className="eyebrow">{copy.label}</div><h2>{copy.title}</h2><p>{copy.note}</p></Reveal>
+    <Reveal className="contact-channel-grid" delay={.08}>
+      <Link href="mailto:hello@xsocialforce.com"><Mail /><span><small>New assignment</small><strong>hello@xsocialforce.com</strong></span><ArrowRight /></Link>
+      <div><MapPin /><span><small>Studio</small><strong>Bhubaneswar, Odisha</strong></span></div>
+      <div><Radio /><span><small>Response target</small><strong>Within 48 hours</strong></span></div>
+    </Reveal>
+  </section>;
+
+  if (slug === "surveys") return <section className="route-signature signature-survey">
+    <Reveal className="signature-title"><div className="eyebrow">{copy.label}</div><h2>{copy.title}</h2><p>{copy.note}</p></Reveal>
+    <Reveal className="survey-control-board" delay={.08}>
+      <div className="survey-board-head"><span><i /> Field operations live</span><small>QA / DAILY</small></div>
+      {extra.steps.map(([title, detail], index) => <article key={title}><span>0{index + 1}</span><div><strong>{title}</strong><small>{detail}</small></div><em>{index < 2 ? "Ready" : "Monitored"}</em></article>)}
+    </Reveal>
+  </section>;
+
+  if (slug === "projects") return <section className="route-signature signature-projects">
+    <Reveal className="signature-title"><div className="eyebrow">{copy.label}</div><h2>{copy.title}</h2><p>{copy.note}</p></Reveal>
+    <div className="project-story-grid">{extra.cards.map(([title, detail], index) => <Reveal className={`project-story story-${index + 1}`} delay={index * .07} key={title}><span>Case / 0{index + 1}</span><h3>{title}</h3><p>{detail}</p><small>Explore engagement pattern <ArrowRight /></small></Reveal>)}</div>
+  </section>;
+
+  if (slug === "insights") return <section className="route-signature signature-insights">
+    <Reveal className="signature-title"><div className="eyebrow">{copy.label}</div><h2>{copy.title}</h2><p>{copy.note}</p></Reveal>
+    <Reveal className="insight-index" delay={.08}>{page.items.map((item, index) => <div key={item}><span>0{index + 1}</span><strong>{item}</strong><small>{index % 2 ? "Spatial brief" : "Practice note"}</small><BookOpen /></div>)}</Reveal>
+  </section>;
+
+  if (slug === "careers") return <section className="route-signature signature-careers">
+    <Reveal className="signature-title"><div className="eyebrow">{copy.label}</div><h2>{copy.title}</h2><p>{copy.note}</p></Reveal>
+    <div className="career-lanes">{page.items.map((item, index) => <Reveal className="career-lane" delay={index * .055} key={item}><span>{String(index + 1).padStart(2, "0")}</span><strong>{item}</strong><small>{index === 2 ? "Field-led" : "Practice-led"}</small><ArrowRight /></Reveal>)}</div>
+  </section>;
+
+  return <section className={`route-signature signature-${slug}`}>
+    <Reveal className="signature-title"><div className="eyebrow">{copy.label}</div><h2>{copy.title}</h2><p>{copy.note}</p></Reveal>
+    <div className="signature-module-grid">{extra.cards.map(([title, detail], index) => { const Icon = icons[index % icons.length]; return <Reveal className="signature-module" delay={index * .07} key={title}><div><Icon /><span>0{index + 1}</span></div><h3>{title}</h3><p>{detail}</p></Reveal>; })}</div>
+  </section>;
+}
+
 export function FuturisticDetailPage({ slug, page, extra }: { slug: string; page: PageContent; extra: ExtraContent }) {
   const reduce = useReducedMotion();
   const profile = routeProfile[slug] || routeProfile.services;
   const itemCount = String(page.items.length).padStart(2, "0");
 
-  return <main className={`future-detail-page future-${slug}`} id="main-content">
+  const introSection = <section className="future-intro" id="capabilities">
+    <Reveal className="future-intro-heading"><div className="eyebrow">Capabilities</div><h2>{page.statement}</h2></Reveal>
+    <Reveal className="future-capability-list" delay={.1}>
+      {page.items.map((item, index) => <div key={item}><span>{String(index + 1).padStart(2, "0")}</span><Check /><strong>{item}</strong><ArrowRight /></div>)}
+    </Reveal>
+  </section>;
+
+  const deepSection = <DetailDeepDive slug={slug} />;
+
+  const practiceSection = <section className="future-practice">
+    <Reveal className="future-section-heading"><div className="eyebrow light">In practice</div><h2>{extra.section}</h2><p>{extra.lead}</p></Reveal>
+    <div className="future-practice-grid">
+      {extra.cards.map(([title, copy], index) => <motion.article key={title} initial={reduce ? false : { opacity: 0, y: 24 }} whileInView={reduce ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .6, delay: index * .08 }}><div><span>0{index + 1}</span><Crosshair /></div><h3>{title}</h3><p>{copy}</p><ArrowRight /></motion.article>)}
+    </div>
+  </section>;
+
+  const mapSection = <section className="future-command">
+    <Reveal className="future-command-heading"><div><div className="eyebrow light">Odisha intelligence layer</div><h2>{extra.mapTitle}</h2></div><p>{extra.mapCopy}</p></Reveal>
+    <Reveal className="future-console" delay={.08}>
+      <div className="future-console-bar"><span><i /> Spatial system online</span><span><ScanLine /> Live district feed</span><span>{profile.code} / OD</span></div>
+      <div className="future-console-map"><OdishaMap mode={slug} /></div>
+      <div className="future-console-ticker"><span>30 districts indexed</span><i /><span>Spatial layers ready</span><i /><span>Field context connected</span><i /><span>Decision mode active</span></div>
+    </Reveal>
+  </section>;
+
+  const processSection = <section className="future-process-story">
+    <Reveal className="future-video-frame">
+      <video autoPlay={!reduce} muted loop playsInline controls={Boolean(reduce)} preload="metadata" aria-label="Aerial view of an Odisha landscape"><source src={profile.secondary} type="video/mp4" /></video>
+      <div className="future-video-mask" /><div className="future-video-target" aria-hidden="true"><span /><span /><Target /></div>
+      <div className="future-video-label"><span><i /> Field signal acquired</span><strong>{extra.outcome[0]}</strong><small>{extra.outcome[1]}</small></div>
+      <div className="future-video-coordinate">XSF / EVIDENCE SYSTEM<br />{profile.coordinate}</div>
+    </Reveal>
+    <Reveal className="future-process-copy" delay={.1}><div className="eyebrow">Our approach</div><h2>{extra.process}</h2><p>{extra.outcome[2]}</p><div className="future-process-list">{extra.steps.map(([title, copy], index) => <article key={title}><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{title}</h3><p>{copy}</p></div><Waypoints /></article>)}</div></Reveal>
+  </section>;
+
+  const signatureSection = <RouteSignature slug={slug} page={page} extra={extra} />;
+
+  return <main className={`future-detail-page future-${slug} pattern-${slug}`} id="main-content">
     <header className="detail-header future-detail-header">
       <BrandLogo light />
       <nav aria-label="Primary navigation">
@@ -92,47 +183,14 @@ export function FuturisticDetailPage({ slug, page, extra }: { slug: string; page
       <div className="future-hero-rail"><span>{profile.coordinate}</span><span>Scroll to explore</span></div>
     </section>
 
-    <section className="future-intro" id="capabilities">
-      <Reveal className="future-intro-heading"><div className="eyebrow">Capabilities</div><h2>{page.statement}</h2></Reveal>
-      <Reveal className="future-capability-list" delay={.1}>
-        {page.items.map((item, index) => <div key={item}><span>{String(index + 1).padStart(2, "0")}</span><Check /><strong>{item}</strong><ArrowRight /></div>)}
-      </Reveal>
-    </section>
-
-    <DetailDeepDive slug={slug} />
-
-    <section className="future-practice">
-      <Reveal className="future-section-heading"><div className="eyebrow light">In practice</div><h2>{extra.section}</h2><p>{extra.lead}</p></Reveal>
-      <div className="future-practice-grid">
-        {extra.cards.map(([title, copy], index) => <motion.article key={title} initial={reduce ? false : { opacity: 0, y: 24 }} whileInView={reduce ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .6, delay: index * .08 }}><div><span>0{index + 1}</span><Crosshair /></div><h3>{title}</h3><p>{copy}</p><ArrowRight /></motion.article>)}
-      </div>
-    </section>
-
-    <section className="future-command">
-      <Reveal className="future-command-heading"><div><div className="eyebrow light">Odisha intelligence layer</div><h2>{extra.mapTitle}</h2></div><p>{extra.mapCopy}</p></Reveal>
-      <Reveal className="future-console" delay={.08}>
-        <div className="future-console-bar"><span><i /> Spatial system online</span><span><ScanLine /> Live district feed</span><span>{profile.code} / OD</span></div>
-        <div className="future-console-map"><OdishaMap mode={slug} /></div>
-        <div className="future-console-ticker"><span>30 districts indexed</span><i /><span>Spatial layers ready</span><i /><span>Field context connected</span><i /><span>Decision mode active</span></div>
-      </Reveal>
-    </section>
-
-    <section className="future-process-story">
-      <Reveal className="future-video-frame">
-        <video autoPlay={!reduce} muted loop playsInline controls={Boolean(reduce)} preload="metadata" aria-label="Aerial view of an Odisha landscape">
-          <source src={profile.secondary} type="video/mp4" />
-        </video>
-        <div className="future-video-mask" />
-        <div className="future-video-target" aria-hidden="true"><span /><span /><Target /></div>
-        <div className="future-video-label"><span><i /> Field signal acquired</span><strong>{extra.outcome[0]}</strong><small>{extra.outcome[1]}</small></div>
-        <div className="future-video-coordinate">XSF / EVIDENCE SYSTEM<br />{profile.coordinate}</div>
-      </Reveal>
-      <Reveal className="future-process-copy" delay={.1}>
-        <div className="eyebrow">Our approach</div><h2>{extra.process}</h2>
-        <p>{extra.outcome[2]}</p>
-        <div className="future-process-list">{extra.steps.map(([title, copy], index) => <article key={title}><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{title}</h3><p>{copy}</p></div><Waypoints /></article>)}</div>
-      </Reveal>
-    </section>
+    {slug === "about" && <>{signatureSection}{introSection}{deepSection}{processSection}</>}
+    {slug === "services" && <>{introSection}{signatureSection}{deepSection}{practiceSection}{mapSection}{processSection}</>}
+    {slug === "expertise" && <>{signatureSection}{introSection}{deepSection}{mapSection}{practiceSection}</>}
+    {slug === "surveys" && <>{signatureSection}{introSection}{mapSection}{practiceSection}{processSection}</>}
+    {slug === "projects" && <>{signatureSection}{deepSection}{practiceSection}{mapSection}{processSection}</>}
+    {slug === "insights" && <>{deepSection}{signatureSection}{introSection}</>}
+    {slug === "careers" && <>{introSection}{signatureSection}{practiceSection}{processSection}</>}
+    {slug === "contact" && <>{signatureSection}{introSection}{processSection}</>}
 
     <section className="future-detail-cta">
       <div className="future-cta-orbit" aria-hidden="true"><span /><span /><Sparkles /></div>
