@@ -100,7 +100,8 @@ export function OdishaMap({ mode = "gis", compact = false }: { mode?: string; co
                 const label = niceName(name);
                 const width = heroTooltipWidth[name];
                 return <g className="district-tooltip" key={name} transform={`translate(${center[0].toFixed(1)} ${center[1].toFixed(1)})`}>
-                  <circle r="4" />
+                  <circle className="district-ping" r="4" />
+                  <circle className="district-marker" r="4" />
                   <path d="M0,-6 L0,-17" />
                   <rect x={-width / 2} y="-42" width={width} height="25" rx="12.5" />
                   <text x="0" y="-29.5" textAnchor="middle" dominantBaseline="middle">{label}</text>

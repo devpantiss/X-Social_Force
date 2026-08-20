@@ -393,16 +393,19 @@ a,button{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-vi
   filter:drop-shadow(0 20px 38px rgba(0,0,0,.38));
 }
 .hero .district-group path{fill:rgba(24,91,131,.43);stroke:rgba(104,173,211,.62);stroke-width:1.1;}
-.hero .district-group path.hero-highlight{fill:color-mix(in srgb,var(--green) 50%,transparent);stroke:var(--map-highlight);stroke-width:1.75;filter:drop-shadow(0 0 9px color-mix(in srgb,var(--green) 34%,transparent));animation:hero-district-glow 2.8s ease-in-out infinite;}
+.hero .district-group path.hero-highlight{fill:color-mix(in srgb,var(--green) 48%,transparent);stroke:var(--map-highlight);stroke-width:1.75;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--green) 32%,transparent));animation:hero-district-pulse 2.2s ease-out infinite;}
 .hero .district-group path.hero-highlight:hover,.hero .district-group path.hero-highlight:focus{fill:color-mix(in srgb,var(--map-highlight) 72%,transparent);stroke:var(--map-highlight-strong);filter:drop-shadow(0 0 13px color-mix(in srgb,var(--green) 58%,transparent));animation:none;}
 .hero .district-group path.selected{fill:color-mix(in srgb,var(--green) 62%,transparent);stroke:var(--map-highlight-strong);stroke-width:2;}
-@keyframes hero-district-glow{
-  0%,100%{fill:color-mix(in srgb,var(--green) 43%,transparent);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--green) 26%,transparent));}
-  50%{fill:color-mix(in srgb,var(--map-highlight) 66%,transparent);filter:drop-shadow(0 0 17px color-mix(in srgb,var(--green) 68%,transparent));}
+@keyframes hero-district-pulse{
+  0%,38%,100%{fill:color-mix(in srgb,var(--green) 42%,transparent);stroke-width:1.5;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--green) 24%,transparent));}
+  52%{fill:color-mix(in srgb,var(--map-highlight) 78%,transparent);stroke-width:2.35;filter:drop-shadow(0 0 20px color-mix(in srgb,var(--green) 78%,transparent));}
+  63%{fill:color-mix(in srgb,var(--green) 50%,transparent);stroke-width:1.7;filter:drop-shadow(0 0 9px color-mix(in srgb,var(--green) 38%,transparent));}
+  72%{fill:color-mix(in srgb,var(--map-highlight) 66%,transparent);stroke-width:2;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--green) 58%,transparent));}
 }
 .district-tooltips{pointer-events:none;}
-.district-tooltip circle{fill:var(--map-highlight-strong);stroke:var(--navy);stroke-width:2;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--green) 90%,transparent));animation:district-marker-glow 2.8s ease-in-out infinite;}
-@keyframes district-marker-glow{50%{transform:scale(1.5);filter:drop-shadow(0 0 9px var(--map-highlight));}}
+.district-marker{fill:var(--map-highlight-strong);stroke:var(--navy);stroke-width:2;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--green) 90%,transparent));}
+.district-ping{fill:none;stroke:var(--map-highlight);stroke-width:1.5;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;animation:district-ping 2.2s ease-out infinite;}
+@keyframes district-ping{0%,38%{opacity:.9;transform:scale(1)}72%,100%{opacity:0;transform:scale(4)}}
 .district-tooltip>path{fill:none;stroke:color-mix(in srgb,var(--map-highlight) 72%,transparent);stroke-width:1;vector-effect:non-scaling-stroke;}
 .district-tooltip rect{fill:color-mix(in srgb,var(--map-tooltip) 94%,transparent);stroke:color-mix(in srgb,var(--map-highlight) 62%,transparent);stroke-width:1;vector-effect:non-scaling-stroke;filter:drop-shadow(0 6px 12px color-mix(in srgb,var(--ink) 30%,transparent));}
 .district-tooltip text{fill:var(--white);font:650 9px var(--display);letter-spacing:.035em;}
