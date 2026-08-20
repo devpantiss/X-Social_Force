@@ -5,6 +5,7 @@ import { BrandLogo } from "../components/BrandLogo";
 import { notFound } from "next/navigation";
 import { OdishaMap } from "../components/OdishaMap";
 import { DetailDeepDive } from "../components/DetailDeepDive";
+import { GisFuturisticPage } from "../components/GisFuturisticPage";
 
 const pages = {
   about: {
@@ -143,6 +144,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function DetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params; const page = pages[slug as Slug]; if (!page) notFound(); const extra = depth[slug as Slug];
+  if (slug === "gis-solutions") return <GisFuturisticPage />;
   return <main className="detail-page" id="main-content">
     <header className="detail-header"><BrandLogo light/><nav><Link href="/services">Services</Link><Link href="/gis-solutions">GIS</Link><Link href="/projects">Projects</Link><Link className="nav-cta" href="/contact">Talk to experts <ArrowRight className="arrow-up"/></Link></nav></header>
     <section className="detail-hero">
