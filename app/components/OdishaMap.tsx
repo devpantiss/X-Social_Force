@@ -18,7 +18,7 @@ const districtFocus: Record<string, { focus: string; projects: number; assets: s
 };
 
 const preferredByMode: Record<string, string> = {
-  hero: "Kendujhar", gis: "Kendujhar", surveys: "Koraput", projects: "Sundargarh",
+  hero: "Kendujhar", gis: "Jajapur", surveys: "Koraput", projects: "Sundargarh",
   expertise: "Mayurbhanj", services: "Khordha", about: "Khordha", insights: "Kalahandi",
   careers: "Rayagada", contact: "Khordha",
 };
