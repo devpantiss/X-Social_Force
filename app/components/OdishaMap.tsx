@@ -90,7 +90,8 @@ export function OdishaMap({ mode = "gis", compact = false }: { mode?: string; co
               {map.paths.map(({ feature, d }) => {
                 const name = feature.properties.district_name;
                 const isHeroDistrict = mode === "hero" && heroDistricts.has(name);
-                return <path key={name} d={d} className={[selected === name ? "selected" : "", isHeroDistrict ? "hero-highlight" : ""].filter(Boolean).join(" ")} tabIndex={0} role="button" aria-label={`Select ${niceName(name)} district`} onClick={() => setSelected(name)} onFocus={() => setSelected(name)}><title>{niceName(name)}</title></path>;
+                const isVisuallySelected = selected === name && (mode !== "hero" || isHeroDistrict);
+                return <path key={name} d={d} className={[isVisuallySelected ? "selected" : "", isHeroDistrict ? "hero-highlight" : ""].filter(Boolean).join(" ")} tabIndex={0} role="button" aria-label={`Select ${niceName(name)} district`} onClick={() => setSelected(name)} onFocus={() => setSelected(name)}><title>{niceName(name)}</title></path>;
               })}
             </g>
             {mode === "hero" && <g className="district-tooltips" aria-hidden="true">
