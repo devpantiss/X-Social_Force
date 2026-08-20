@@ -23,8 +23,9 @@ const preferredByMode: Record<string, string> = {
   careers: "Rayagada", contact: "Khordha",
 };
 
-const heroDistricts = new Set(["Jajapur", "Kendujhar", "Sundargarh", "Kalahandi"]);
-const heroTooltipWidth: Record<string, number> = {
+const highlightedDistricts = new Set(["Jajapur", "Kendujhar", "Sundargarh", "Kalahandi"]);
+const pulsingMapModes = new Set(["hero", "gis"]);
+const districtTooltipWidth: Record<string, number> = {
   Jajapur: 68,
   Kendujhar: 78,
   Sundargarh: 92,
@@ -89,16 +90,17 @@ export function OdishaMap({ mode = "gis", compact = false }: { mode?: string; co
             <g className="district-group">
               {map.paths.map(({ feature, d }) => {
                 const name = feature.properties.district_name;
-                const isHeroDistrict = mode === "hero" && heroDistricts.has(name);
-                const isVisuallySelected = selected === name && (mode !== "hero" || isHeroDistrict);
-                return <path key={name} d={d} className={[isVisuallySelected ? "selected" : "", isHeroDistrict ? "hero-highlight" : ""].filter(Boolean).join(" ")} tabIndex={0} role="button" aria-label={`Select ${niceName(name)} district`} onClick={() => setSelected(name)} onFocus={() => setSelected(name)}><title>{niceName(name)}</title></path>;
+                const isPulsingMap = pulsingMapModes.has(mode);
+                const isHighlightedDistrict = isPulsingMap && highlightedDistricts.has(name);
+                const isVisuallySelected = selected === name && (!isPulsingMap || isHighlightedDistrict);
+                return <path key={name} d={d} className={[isVisuallySelected ? "selected" : "", isHighlightedDistrict ? "focus-highlight" : ""].filter(Boolean).join(" ")} tabIndex={0} role="button" aria-label={`Select ${niceName(name)} district`} onClick={() => setSelected(name)} onFocus={() => setSelected(name)}><title>{niceName(name)}</title></path>;
               })}
             </g>
-            {mode === "hero" && <g className="district-tooltips" aria-hidden="true">
-              {map.paths.filter(({ feature }) => heroDistricts.has(feature.properties.district_name)).map(({ feature, center }) => {
+            {pulsingMapModes.has(mode) && <g className="district-tooltips" aria-hidden="true">
+              {map.paths.filter(({ feature }) => highlightedDistricts.has(feature.properties.district_name)).map(({ feature, center }) => {
                 const name = feature.properties.district_name;
                 const label = niceName(name);
-                const width = heroTooltipWidth[name];
+                const width = districtTooltipWidth[name];
                 return <g className="district-tooltip" key={name} transform={`translate(${center[0].toFixed(1)} ${center[1].toFixed(1)})`}>
                   <circle className="district-ping" r="4" />
                   <circle className="district-marker" r="4" />

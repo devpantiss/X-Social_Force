@@ -393,9 +393,10 @@ a,button{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-vi
   filter:drop-shadow(0 20px 38px rgba(0,0,0,.38));
 }
 .hero .district-group path{fill:rgba(24,91,131,.43);stroke:rgba(104,173,211,.62);stroke-width:1.1;}
-.hero .district-group path.hero-highlight{fill:color-mix(in srgb,var(--green) 48%,transparent);stroke:var(--map-highlight);stroke-width:1.75;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--green) 32%,transparent));animation:hero-district-pulse 2.2s ease-out infinite;}
-.hero .district-group path.hero-highlight:hover,.hero .district-group path.hero-highlight:focus{fill:color-mix(in srgb,var(--map-highlight) 72%,transparent);stroke:var(--map-highlight-strong);filter:drop-shadow(0 0 13px color-mix(in srgb,var(--green) 58%,transparent));animation:none;}
+.hero .district-group path.focus-highlight,.gis-section .district-group path.focus-highlight{fill:color-mix(in srgb,var(--green) 48%,transparent);stroke:var(--map-highlight);stroke-width:1.75;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--green) 32%,transparent));animation:hero-district-pulse 2.2s ease-out infinite;}
+.hero .district-group path.focus-highlight:hover,.hero .district-group path.focus-highlight:focus,.gis-section .district-group path.focus-highlight:hover,.gis-section .district-group path.focus-highlight:focus{fill:color-mix(in srgb,var(--map-highlight) 72%,transparent);stroke:var(--map-highlight-strong);filter:drop-shadow(0 0 13px color-mix(in srgb,var(--green) 58%,transparent));animation:none;}
 .hero .district-group path.selected{fill:color-mix(in srgb,var(--green) 62%,transparent);stroke:var(--map-highlight-strong);stroke-width:2;}
+.gis-section .district-group path.focus-highlight.selected{stroke:var(--green);stroke-width:2;}
 @keyframes hero-district-pulse{
   0%,38%,100%{fill:color-mix(in srgb,var(--green) 42%,transparent);stroke-width:1.5;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--green) 24%,transparent));}
   52%{fill:color-mix(in srgb,var(--map-highlight) 78%,transparent);stroke-width:2.35;filter:drop-shadow(0 0 20px color-mix(in srgb,var(--green) 78%,transparent));}
