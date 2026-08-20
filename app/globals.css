@@ -3,6 +3,7 @@
 :root {
   --navy: #12355b; --blue: #1b6ca8; --green: #29c46a; --ink: #0a192f;
   --paper: #f5f8fa; --white: #fff; --text: #17202b; --muted: #667686;
+  --map-highlight: #7af0ad; --map-highlight-strong: #baffd2; --map-tooltip: #061827;
   --line: rgba(13, 41, 69, .13); --radius: 22px; --shadow: 0 24px 70px rgba(9, 37, 66, .12);
   --display: "Manrope", "Avenir Next", "Segoe UI", sans-serif;
   --body: "Inter", "Helvetica Neue", Arial, sans-serif;
@@ -392,7 +393,14 @@ a,button{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-vi
   filter:drop-shadow(0 20px 38px rgba(0,0,0,.38));
 }
 .hero .district-group path{fill:rgba(24,91,131,.43);stroke:rgba(104,173,211,.62);stroke-width:1.1;}
-.hero .district-group path.selected{fill:rgba(41,196,106,.42);stroke:#6ceda3;}
+.hero .district-group path.hero-highlight{fill:color-mix(in srgb,var(--green) 50%,transparent);stroke:var(--map-highlight);stroke-width:1.75;filter:drop-shadow(0 0 9px color-mix(in srgb,var(--green) 34%,transparent));}
+.hero .district-group path.hero-highlight:hover,.hero .district-group path.hero-highlight:focus{fill:color-mix(in srgb,var(--map-highlight) 72%,transparent);stroke:var(--map-highlight-strong);filter:drop-shadow(0 0 13px color-mix(in srgb,var(--green) 58%,transparent));}
+.hero .district-group path.selected{fill:color-mix(in srgb,var(--green) 62%,transparent);stroke:var(--map-highlight-strong);stroke-width:2;}
+.district-tooltips{pointer-events:none;}
+.district-tooltip circle{fill:var(--map-highlight-strong);stroke:var(--navy);stroke-width:2;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--green) 90%,transparent));}
+.district-tooltip>path{fill:none;stroke:color-mix(in srgb,var(--map-highlight) 72%,transparent);stroke-width:1;vector-effect:non-scaling-stroke;}
+.district-tooltip rect{fill:color-mix(in srgb,var(--map-tooltip) 94%,transparent);stroke:color-mix(in srgb,var(--map-highlight) 62%,transparent);stroke-width:1;vector-effect:non-scaling-stroke;filter:drop-shadow(0 6px 12px color-mix(in srgb,var(--ink) 30%,transparent));}
+.district-tooltip text{fill:var(--white);font:650 9px var(--display);letter-spacing:.035em;}
 .hero .map-north{right:6px;top:22px;}
 .hero .odisha-map.is-compact .map-selection{
   left:auto;
@@ -445,6 +453,7 @@ a,button{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-vi
   .hero .map-stage{position:relative;inset:auto;height:365px;flex:none;overflow:visible;}
   .hero .map-coordinates{inset:0 -20px;}
   .hero .odisha-map.is-compact .odisha-geometry{inset:5px -1% 74px 3%;width:98%;height:calc(100% - 79px);}
+  .district-tooltip text{font-size:10px;}
   .hero .odisha-map.is-compact .map-selection{right:0;bottom:8px;width:190px;min-height:55px;}
   .hero .map-north{display:none;}
 }

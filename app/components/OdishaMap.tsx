@@ -23,6 +23,14 @@ const preferredByMode: Record<string, string> = {
   careers: "Rayagada", contact: "Khordha",
 };
 
+const heroDistricts = new Set(["Jajapur", "Kendujhar", "Sundargarh", "Kalahandi"]);
+const heroTooltipWidth: Record<string, number> = {
+  Jajapur: 68,
+  Kendujhar: 78,
+  Sundargarh: 92,
+  Kalahandi: 82,
+};
+
 function allRings(geometry: Geometry): number[][][] {
   if (geometry.type === "Polygon") return geometry.coordinates as number[][][];
   return (geometry.coordinates as number[][][][]).flat();
@@ -80,9 +88,24 @@ export function OdishaMap({ mode = "gis", compact = false }: { mode?: string; co
           {map ? <svg className="odisha-geometry" viewBox="0 0 720 620" role="img" aria-label="Interactive district map of Odisha">
             <g className="district-group">
               {map.paths.map(({ feature, d }) => {
-                const name = feature.properties.district_name; return <path key={name} d={d} className={selected === name ? "selected" : ""} tabIndex={0} role="button" aria-label={`Select ${niceName(name)} district`} onClick={() => setSelected(name)} onFocus={() => setSelected(name)}><title>{niceName(name)}</title></path>;
+                const name = feature.properties.district_name;
+                const isHeroDistrict = mode === "hero" && heroDistricts.has(name);
+                return <path key={name} d={d} className={[selected === name ? "selected" : "", isHeroDistrict ? "hero-highlight" : ""].filter(Boolean).join(" ")} tabIndex={0} role="button" aria-label={`Select ${niceName(name)} district`} onClick={() => setSelected(name)} onFocus={() => setSelected(name)}><title>{niceName(name)}</title></path>;
               })}
             </g>
+            {mode === "hero" && <g className="district-tooltips" aria-hidden="true">
+              {map.paths.filter(({ feature }) => heroDistricts.has(feature.properties.district_name)).map(({ feature, center }) => {
+                const name = feature.properties.district_name;
+                const label = niceName(name);
+                const width = heroTooltipWidth[name];
+                return <g className="district-tooltip" key={name} transform={`translate(${center[0].toFixed(1)} ${center[1].toFixed(1)})`}>
+                  <circle r="4" />
+                  <path d="M0,-6 L0,-17" />
+                  <rect x={-width / 2} y="-42" width={width} height="25" rx="12.5" />
+                  <text x="0" y="-29.5" textAnchor="middle" dominantBaseline="middle">{label}</text>
+                </g>;
+              })}
+            </g>}
           </svg> : <div className="map-loading"><span/><b>Loading district intelligence</b></div>}
           <div className="map-north">N<br/><span>↑</span></div>
           <div className="map-selection" aria-live="polite"><span><small>SELECTED DISTRICT</small><strong>{niceName(selected)}</strong><em>{current.focus}</em></span><b>{current.coverage}%<small>coverage</small></b></div>
